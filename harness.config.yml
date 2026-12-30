@@ -56,9 +56,11 @@ spec_coverage:
 delegacion:
   # Privacidad: el código de este repo no se manda a Gemini ni a otro servicio
   # externo sin preguntarle antes al dueño. La lectura masiva la hace el
-  # subagente `lector`, y worker.py no se usa. Igual al default hoy: se fija
-  # acá para que un cambio en commons no lo cambie sin que se vea.
+  # subagente `lector` (igual al default hoy: se fija acá para que un cambio en
+  # commons no lo cambie sin que se vea), y worker.py queda apagado: se niega a
+  # correr. Lo prende solo el dueño.
   lectura: lector
+  worker: false
 
 # Variables extra que el agente necesita ver dentro del sandbox de sandcastle
 # (JAVA_HOME, DATABASE_URL, etc.). Solo nombres — los valores van en el .env
