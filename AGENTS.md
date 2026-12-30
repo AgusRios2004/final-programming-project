@@ -2,6 +2,9 @@
 
 JobFinder: marketplace de servicios donde clientes publican peticiones y proveedores se postulan. Monorepo: `back/` (Express 5 + Sequelize + MySQL + Socket.IO) y `front/` (Next 16 + React Query + Tailwind).
 
+Las reglas generales están en [`.harness/REGLAS.md`](./.harness/REGLAS.md): leelas antes de
+trabajar. Acá va solo lo propio de este proyecto.
+
 ## Comandos
 
 | Qué | Comando |
@@ -20,9 +23,7 @@ JobFinder: marketplace de servicios donde clientes publican peticiones y proveed
 - Ninguna respuesta incluye `User.password`. Todo `include` de `user` lleva `attributes` explícitos. (B-01: hashes expuestos sin login.)
 - Nada de `back/uploads/` entra a git. (B-09: archivos de usuarios versionados.)
 - El front no hardcodea hosts: nada de `http://localhost`. La base sale de `NEXT_PUBLIC_API_URL`. (F-05: link roto hasta en local.)
-- No editar `.env` ni migraciones ya aplicadas. Una migración aplicada se corrige con una migración nueva.
-- No escribir código de implementación sin una spec aprobada en `specs/`.
-- No cambiar una spec para que el código pase. Si la spec está mal, se reporta.
+- El código no se manda a Gemini ni a otro servicio externo sin preguntarle antes al dueño. `worker.py` no se usa; la lectura masiva la hace el subagente `lector` (`delegacion.lectura: lector`).
 
 ## Dónde buscar
 
@@ -38,8 +39,5 @@ No copiar el contenido de esos documentos acá. Se leen cuando hacen falta.
 
 ## Flujo
 
-1. Spec aprobada en `specs/` antes de código.
-2. Test rojo antes de implementación; cada test lleva su `AC-ID` en el nombre.
-3. Una tarea no se cierra con el suite en rojo.
-4. Una tarea = un diff. Lo que se ve de paso se anota en `docs/HALLAZGOS.md`, no se arregla.
-5. Un hallazgo se cierra con el commit y el test que lo demuestran.
+1. Lo que se ve de paso se anota en `docs/HALLAZGOS.md`, no se arregla.
+2. Un hallazgo se cierra con el commit y el test que lo demuestran.
