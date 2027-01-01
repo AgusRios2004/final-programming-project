@@ -23,7 +23,7 @@ trabajar. Acá va solo lo propio de este proyecto.
 - Ninguna respuesta incluye `User.password`. Todo `include` de `user` lleva `attributes` explícitos. (B-01: hashes expuestos sin login.)
 - Nada de `back/uploads/` entra a git. (B-09: archivos de usuarios versionados.)
 - El front no hardcodea hosts: nada de `http://localhost`. La base sale de `NEXT_PUBLIC_API_URL`. (F-05: link roto hasta en local.)
-- El código no se manda a Gemini ni a otro servicio externo sin preguntarle antes al dueño. `worker.py` no se usa; la lectura masiva la hace el subagente `lector` (`delegacion.lectura: lector`).
+- El código no se manda a Gemini ni a otro servicio externo sin preguntarle antes al dueño. `worker.py` está apagado (`delegacion.worker: false`); la lectura masiva la hace el subagente `lector`.
 
 ## Dónde buscar
 
